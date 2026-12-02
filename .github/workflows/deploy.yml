@@ -24,6 +24,17 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Verify API Key
+        env:
+          VITE_GEMINI_API_KEY: ${{ secrets.VITE_GEMINI_API_KEY }}
+        run: |
+          if [ -z "$VITE_GEMINI_API_KEY" ]; then
+            echo "❌ ERROR: VITE_GEMINI_API_KEY secret is missing or empty!"
+            exit 1
+          else
+            echo "✅ SUCCESS: VITE_GEMINI_API_KEY is loaded!"
+          fi
+
       - name: Build project
         run: npm run build
         env:
